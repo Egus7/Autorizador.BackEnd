@@ -10,11 +10,13 @@ namespace AutorizacionSri.Infrastructure.Services
     {
         private readonly AutSriDbContext _context;
         private readonly ITokenService _tokenService;
+        private readonly IActTokenService _actTokenService;
 
-        public EmpresaService(AutSriDbContext context, ITokenService tokenService)
+        public EmpresaService(AutSriDbContext context, ITokenService tokenService, IActTokenService actTokenService)
         {
             _context = context;
             _tokenService = tokenService;
+            _actTokenService = actTokenService;
         }
 
         public async Task<List<Empresa>> ObtenerEmpresasAsync()
@@ -90,6 +92,14 @@ namespace AutorizacionSri.Infrastructure.Services
             // Guardar cambios en la base de datos
             await _context.SaveChangesAsync();
 
+            // Notificar integracion
+            bool actualizado = await _actTokenService.ActualizarTokenAsync(empresa.Ruc, token);
+            if (!actualizado)
+            {
+                // La credencial ya quedó guardada, pero no seconfirmó la actualización.
+                throw new InvalidOperationException("La empresa fue registrada, pero no se pudo actualizar el token en la integración.");
+            }
+
             return new CredencialGeneradaDTO
             {
                 EmpresaId = empresa.Id,
@@ -120,6 +130,14 @@ namespace AutorizacionSri.Infrastructure.Services
             credencial.Activa = true;
 
             await _context.SaveChangesAsync();
+
+            // Notificar integracion
+            bool actualizado = await _actTokenService.ActualizarTokenAsync(credencial.Empresa.Ruc!, token);
+            if (!actualizado)
+            {
+                // La credencial ya quedó guardada, pero no seconfirmó la actualización.
+                throw new InvalidOperationException("La empresa fue registrada, pero no se pudo actualizar el token en la integración.");
+            }
 
             return new CredencialGeneradaDTO
             {

@@ -60,6 +60,8 @@ builder.Services.AddScoped<IXmlService, GenerarXmlService>();
 //SRI
 builder.Services.AddHttpClient<ISRIService, SriServiceClient>();
 
+builder.Services.AddHttpClient<IActTokenService, ActTokenService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -3,5 +3,4 @@
   <Project Path="AutorizacionSri.Application/AutorizacionSri.Application.csproj" />
   <Project Path="AutorizacionSri.Domain/AutorizacionSri.Domain.csproj" />
   <Project Path="AutorizacionSri.Infrastructure/AutorizacionSri.Infrastructure.csproj" />
-  <Project Path="ConsolaPrueba/ConsolaPrueba.csproj" Id="bebb3e96-bfee-4347-af09-4071055bf4c7" />
 </Solution>
