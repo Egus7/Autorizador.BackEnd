@@ -7,10 +7,12 @@ namespace AutorizacionSri.Infrastructure.Services.XMLService
     public class GenerarXmlService : IXmlService
     {
         private readonly FacturaXMLService _facturaXmlService;
+        private readonly NotaDebitoXMLService _ntdXmlService;
         private readonly GuiaRemisionXMLService _guiaRemisionXmlService;
-        public GenerarXmlService(FacturaXMLService facturaXmlService, GuiaRemisionXMLService guiaRemisionXmlService)
+        public GenerarXmlService(FacturaXMLService facturaXmlService, NotaDebitoXMLService ntdXmlService, GuiaRemisionXMLService guiaRemisionXmlService)
         {
             _facturaXmlService = facturaXmlService;
+            _ntdXmlService = ntdXmlService;
             _guiaRemisionXmlService = guiaRemisionXmlService;
         }
 
@@ -19,6 +21,7 @@ namespace AutorizacionSri.Infrastructure.Services.XMLService
             return tipoDocumento.Trim().ToUpperInvariant() switch
             {
                 "01" when documento is FacturaXMLDTO factura => _facturaXmlService.GenerarFacturaXmlAsync(factura),
+                "05" when documento is NotaDebitoXMLDTO notaDebito => _ntdXmlService.GenerarNotaDebitoXmlAsync(notaDebito),
                 "06" when documento is GuiaRemisionXmlDTO guiaRemision => _guiaRemisionXmlService.GenerarGuiaRemisionXmlAsync(guiaRemision),
 
                 _ => throw new NotSupportedException($"Tipo de documento no válido: {tipoDocumento}")

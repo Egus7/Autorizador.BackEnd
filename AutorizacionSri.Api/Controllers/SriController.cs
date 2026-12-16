@@ -52,6 +52,9 @@ namespace AutorizacionSri.Api.Controllers
                     "01" => request.Documento.Deserialize<FacturaXMLDTO>(opciones)
                         ?? throw new ArgumentException("Los datos de la factura no son válidos."),
 
+                    "05" => request.Documento.Deserialize<NotaDebitoXMLDTO>(opciones)
+                    ?? throw new ArgumentException("Los datos de la nota de débito no son válidos."),
+
                     "06" => request.Documento.Deserialize<GuiaRemisionXmlDTO>(opciones)
                         ?? throw new ArgumentException("Los datos de la guía de remisión no son válidos."),
 

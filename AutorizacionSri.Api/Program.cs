@@ -55,6 +55,7 @@ builder.Services.AddScoped<IRsaService, RsaService>();
 builder.Services.AddScoped<IFirmaService, FirmaElectronicaService>();
 //XML
 builder.Services.AddScoped<FacturaXMLService>();
+builder.Services.AddScoped<NotaDebitoXMLService>();
 builder.Services.AddScoped<GuiaRemisionXMLService>();
 builder.Services.AddScoped<IXmlService, GenerarXmlService>();
 //SRI
